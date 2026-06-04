@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { getProducts, getProduct, createProduct, updateProduct, deleteProduct, toggleWishlist } = require('../controllers/productsController');
+const { protect, adminOnly } = require('../middleware/auth');
+router.get('/', getProducts);
+router.get('/:slug', getProduct);
+router.post('/', protect, adminOnly, createProduct);
+router.put('/:id', protect, adminOnly, updateProduct);
+router.delete('/:id', protect, adminOnly, deleteProduct);
+router.post('/:id/wishlist', protect, toggleWishlist);
+module.exports = router;
